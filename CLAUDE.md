@@ -1,0 +1,54 @@
+# Informed Minds AI Newsletter Pipeline
+
+This project runs the weekly newsletter pipeline in 9 manual steps. Nothing runs
+automatically — you trigger each step yourself by typing its slash command in
+Claude Code (or asking Claude in Cowork to run it). Run them in order; each step
+reads the previous step's output from `data/` and writes its own output back to
+`data/`, so nothing has to be copy-pasted between steps.
+
+## How this works
+
+- Every step is a command file in `.claude/commands/`. Type `/step1_screenshots`,
+  `/step2_research`, etc. (or just ask "run step 3") and Claude follows
+  that file's instructions.
+- Every step's ONLY job is: find the right input file(s) in `data/`, do the work,
+  save the output to the right `data/` subfolder with a clear filename. Steps never
+  guess where files are — see the folder map below.
+- Files are dated. Use format `YYYY-MM-DD_<name>.md` (e.g. `2026-07-25_research.md`)
+  so "latest file in this folder" is always unambiguous (sort by filename or mtime).
+- If a step's output already exists for today, Claude should ask before overwriting.
+
+## Folder map
+
+| Folder | Contains |
+|---|---|
+| `data/01_screenshots/` | That run's filtered article list from ainewstrend.com (title/date/source/description per story, date-filtered by step 1) — name kept for continuity, no longer literal screenshots |
+| `data/02_research/` | Step 2's research document (produced by running the reusable research prompt directly) |
+| `data/03_x_posts/` | Step 3's doc: top-viewed X posts (official, CEO, individual) for that date's top 4 stories |
+| `data/04_claude_research/` | Claude's research doc (adds Details + Why It Matters to top 4 stories) |
+| `data/05_draft1/` | `newsletter draft 1` — first full newsletter draft |
+| `data/06_trending_tools/` | Step 6's doc: 4 trending AI tools with one-line descriptions, plus a reference link per tool |
+| `data/07_quiz_images/` | Step 7's two images per date: the original movie poster and its AI-generated version — not a newsletter draft |
+| `data/08_draft2/` | `newsletter draft 2` — draft 1 with the trending tools bullets and quiz images folded into their placeholders |
+| `data/09_beehiiv_body/` | Final formatted body ready to post to Beehiiv, plus the scheduling confirmation |
+| `data/reference/` | Standing reference docs: `informed-minds-ai-writing-system-v<N>.md` (versioned — step 5 reads the highest `-v*` file, earlier ones are history) and `newsletter-structure.md` |
+| `data/quiz_source_images/` | Original movie poster images you drop in for the real-vs-AI quiz — newest file is consumed and deleted by step 7 once you confirm its AI version |
+| `scripts/` | Helper scripts (Beehiiv API calls, "find latest file" helper) |
+
+## Pipeline steps (see `.claude/commands/` for full instructions on each)
+
+1. **step1_screenshots** — Fetch ainewstrend.com's archive, keep only that date's articles (title/date/source/description), save to `01_screenshots/`.
+2. **step2_research** — Run the reusable research prompt directly against that article list, save research doc to `02_research/`.
+3. **step3_x_posts** — Run the reusable X-posts prompt against every story in the research doc (official, CEO, and top individual posts by views), ranking stories by their highest-viewed post, save to `03_x_posts/`.
+4. **step4_claude_research** — Follow step 3's story order for the whole document; read the step 2 sources for the first 4 and add Details + Why It Matters to those; every other story keeps its summary. All stories keep step 2's source links. Save to `04_claude_research/`.
+5. **step5_newsletter_draft1** — Turn the research doc into a newsletter using the writing-system and structure reference docs, save to `05_draft1/`.
+6. **step6_trending_tools** — Pull up to 4 named AI tools from step 1's article list (backfilling from the previous run if short), with an official reference link each, save to `06_trending_tools/`.
+7. **step7_quiz_images** — Generate the AI version of that date's movie-poster source image, save both it and the original to `07_quiz_images/<date>/`; asks you to verify the AI image and only then deletes the source from `data/quiz_source_images/`. Does not touch any draft.
+8. **step8_newsletter_draft2** — Fold step 6's trending tools bullets and step 7's quiz images into draft 1's placeholders for those two sections, save to `08_draft2/`.
+9. **step9_beehiiv_body_and_schedule** — Format draft 2 for Beehiiv, then schedule the post via the Beehiiv API.
+
+## Setup required before this works end to end
+
+See `config.md` for the list of credentials, model choices, and reference docs
+you still need to fill in. Steps that need something you haven't provided yet
+will stop and ask rather than guessing.

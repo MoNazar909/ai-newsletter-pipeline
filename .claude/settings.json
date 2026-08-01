@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(powershell -ExecutionPolicy Bypass -File scripts/browser_shot.ps1 *)"
+    ]
+  }
+}
