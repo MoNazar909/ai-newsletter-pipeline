@@ -11,20 +11,41 @@ and stops to ask you if the value is still a placeholder.
   instructions, which matters for movie posters with titles/credits.
   - **API key**: `***REMOVED-GEMINI-API-KEY***`
     (Google AI Studio, project 292428565629)
-  - **MCP connection: not yet set up.** No image-generation MCP is currently
-    connected in this environment. Needs an MCP server that exposes Gemini
-    image generation/editing (e.g. a Gemini/Google-AI MCP server), configured
-    with the API key above, before step 7 can run.
-  - Requirement to remember: edit the image only, must leave any text on the
-    poster untouched. Alteration level is moderate-to-significant (level 3–4
-    of 5, chosen 2026-07-30 after comparing test levels) — noticeable
-    background/environment and color-grading changes, plus added cape/armor/
-    costume detail — but the main figure's pose, body orientation, and gaze
-    must stay identical to the source; changing those reads as obviously
-    AI-generated. See `.claude/commands/step7_quiz_images.md` for the exact
-    locked prompt.
+  - **MCP connection: set up** via the `nano-banana` MCP server, configured
+    with the API key above. Used by two steps:
+    - **Step 7** (image editing) — edits the movie-poster source image.
+      Requirement to remember: edit the image only, must leave any text on
+      the poster untouched. Alteration level is moderate-to-significant
+      (level 3–4 of 5, chosen 2026-07-30 after comparing test levels) —
+      noticeable background/environment and color-grading changes, plus
+      added cape/armor/costume detail — but the main figure's pose, body
+      orientation, and gaze must stay identical to the source; changing
+      those reads as obviously AI-generated. See
+      `.claude/commands/step7_quiz_images.md` for the exact locked prompt.
+    - **Step 8** (image generation) — generates a new editorial-illustration
+      image per featured story, no source image. See
+      `.claude/commands/step8_article_images.md` for the locked house style.
+- **Cloudinary account** (image hosting): **configured** (cloud name
+  `mt2t9ke2`, free plan). Credentials verified 2026-08-05 against the
+  `/usage` endpoint.
+  - Chosen 2026-08-05 for step 9's image hosting after checking Beehiiv's own
+    API (no image-upload endpoint exists — confirmed against
+    developers.beehiiv.com, post content only accepts an already-hosted
+    `imageUrl`) and comparing Imgur/ImgBB (both consumer-grade, ToS
+    ambiguity or reliability concerns for a recurring business email). Free
+    tier (25 credits/month) comfortably covers 4 images/week.
+  - **Env vars**: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`,
+    `CLOUDINARY_API_SECRET` — stored in `.env` at the repo root (gitignored,
+    not committed) and auto-loaded by the scripts that need them, rather
+    than pasted here in plaintext. If they're ever rotated, update `.env`
+    directly. Get new values from the Cloudinary dashboard (Settings → API
+    Keys) if needed.
+  - Used by `scripts/cloudinary_upload.py` in step 9. Auth is plain HTTP
+    Basic (`api_key:api_secret`) directly on the upload endpoint — no
+    signature needed. Docs:
+    https://cloudinary.com/documentation/image_upload_api_reference
 - **Beehiiv API key + Publication ID**: `<NOT SET>`
-  - Used in step 9. Get key from Beehiiv Settings → Integrations → API.
+  - Used in step 11. Get key from Beehiiv Settings → Integrations → API.
   - Docs: https://developers.beehiiv.com
 
 ## Reference documents (drop these files into `data/reference/`)

@@ -3,7 +3,7 @@ description: Fold the trending tools bullets and quiz images into draft 1 to pro
 argument-hint: [date]
 ---
 
-# Step 8 — Newsletter draft 2
+# Step 10 — Newsletter draft 2
 
 ## Date for this run
 
@@ -59,6 +59,6 @@ changes.
 4. Leave everything else in draft 1 untouched — intro, featured stories, the
    everything-else section, and the still-empty Rating/Footer placeholders
    (those stay empty for a later step).
-5. Save the result to `data/08_draft2/` as `<date>_newsletter-draft-2.md`.
+5. Save the result to `data/10_draft2/` as `<date>_newsletter-draft-2.md`.
 
-Stop after saving — do not auto-run step 9.
+Stop after saving — do not auto-run step 11.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Minimal Beehiiv API helper for step 8: create a post from the formatted body
+Minimal Beehiiv API helper for step 11: create a post from the formatted body
 and schedule it for a given time.
 
-Requires env vars:
+Requires env vars (loaded from a gitignored `.env` at the repo root if set
+there, or from the real environment):
     BEEHIIV_API_KEY
     BEEHIIV_PUBLICATION_ID
 
@@ -18,6 +19,10 @@ import argparse
 import os
 import sys
 import requests
+
+from _dotenv import load_dotenv
+
+load_dotenv()
 
 BASE_URL = "https://api.beehiiv.com/v2"
 

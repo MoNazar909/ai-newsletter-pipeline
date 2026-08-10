@@ -1,6 +1,6 @@
 # Informed Minds AI Newsletter Pipeline
 
-This project runs the weekly newsletter pipeline in 9 manual steps. Nothing runs
+This project runs the weekly newsletter pipeline in 11 manual steps. Nothing runs
 automatically — you trigger each step yourself by typing its slash command in
 Claude Code (or asking Claude in Cowork to run it). Run them in order; each step
 reads the previous step's output from `data/` and writes its own output back to
@@ -29,11 +29,13 @@ reads the previous step's output from `data/` and writes its own output back to
 | `data/05_draft1/` | `newsletter draft 1` — first full newsletter draft |
 | `data/06_trending_tools/` | Step 6's doc: 4 trending AI tools with one-line descriptions, plus a reference link per tool |
 | `data/07_quiz_images/` | Step 7's two images per date: the original movie poster and its AI-generated version — not a newsletter draft |
-| `data/08_draft2/` | `newsletter draft 2` — draft 1 with the trending tools bullets and quiz images folded into their placeholders |
-| `data/09_beehiiv_body/` | Final formatted body ready to post to Beehiiv, plus the scheduling confirmation |
+| `data/08_article_images/` | Step 8's 4 generated images, one per featured story, plus a manifest mapping image to story — not folded into any draft yet |
+| `data/09_image_urls/` | Step 9's docs: quiz images and article images uploaded to Cloudinary (whichever exist for that date), one URL-mapping file per source — not folded into any draft yet |
+| `data/10_draft2/` | `newsletter draft 2` — draft 1 with the trending tools bullets and quiz images folded into their placeholders |
+| `data/11_beehiiv_body/` | Final formatted body ready to post to Beehiiv, plus the scheduling confirmation |
 | `data/reference/` | Standing reference docs: `informed-minds-ai-writing-system-v<N>.md` (versioned — step 5 reads the highest `-v*` file, earlier ones are history) and `newsletter-structure.md` |
 | `data/quiz_source_images/` | Original movie poster images you drop in for the real-vs-AI quiz — newest file is consumed and deleted by step 7 once you confirm its AI version |
-| `scripts/` | Helper scripts (Beehiiv API calls, "find latest file" helper) |
+| `scripts/` | Helper scripts (Beehiiv API calls, Cloudinary uploads, "find latest file" helper) |
 
 ## Pipeline steps (see `.claude/commands/` for full instructions on each)
 
@@ -44,8 +46,10 @@ reads the previous step's output from `data/` and writes its own output back to
 5. **step5_newsletter_draft1** — Turn the research doc into a newsletter using the writing-system and structure reference docs, save to `05_draft1/`.
 6. **step6_trending_tools** — Pull up to 4 named AI tools from step 1's article list (backfilling from the previous run if short), with an official reference link each, save to `06_trending_tools/`.
 7. **step7_quiz_images** — Generate the AI version of that date's movie-poster source image, save both it and the original to `07_quiz_images/<date>/`; asks you to verify the AI image and only then deletes the source from `data/quiz_source_images/`. Does not touch any draft.
-8. **step8_newsletter_draft2** — Fold step 6's trending tools bullets and step 7's quiz images into draft 1's placeholders for those two sections, save to `08_draft2/`.
-9. **step9_beehiiv_body_and_schedule** — Format draft 2 for Beehiiv, then schedule the post via the Beehiiv API.
+8. **step8_article_images** — Generate one editorial-illustration image per featured story (top 4 from step 4's doc), save to `08_article_images/<date>/` alongside a manifest. Stands alone — not folded into any draft yet.
+9. **step9_image_hosting** — Upload whichever of step 7's quiz images and step 8's article images exist for that date to Cloudinary via `scripts/cloudinary_upload.py` (asks before continuing if only one source is available), save a URL-mapping doc per source to `09_image_urls/`. Stands alone — not folded into any draft yet.
+10. **step10_newsletter_draft2** — Fold step 6's trending tools bullets and step 7's quiz images into draft 1's placeholders for those two sections, save to `10_draft2/`.
+11. **step11_beehiiv_body_and_schedule** — Format draft 2 for Beehiiv, then schedule the post via the Beehiiv API.
 
 ## Setup required before this works end to end
 
