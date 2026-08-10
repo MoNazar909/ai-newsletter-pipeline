@@ -25,6 +25,8 @@ and stops to ask you if the value is still a placeholder.
     - **Step 8** (image generation) — generates a new editorial-illustration
       image per featured story, no source image. See
       `.claude/commands/step8_article_images.md` for the locked house style.
+      Also skips regenerating any story that already has an image file for
+      that date.
 - **Cloudinary account** (image hosting): **configured** (cloud name
   `mt2t9ke2`, free plan). Credentials verified 2026-08-05 against the
   `/usage` endpoint.
@@ -44,17 +46,25 @@ and stops to ask you if the value is still a placeholder.
     Basic (`api_key:api_secret`) directly on the upload endpoint — no
     signature needed. Docs:
     https://cloudinary.com/documentation/image_upload_api_reference
-- **Beehiiv API key + Publication ID**: `<NOT SET>`
-  - Used in step 11. Get key from Beehiiv Settings → Integrations → API.
-  - Docs: https://developers.beehiiv.com
 
 ## Reference documents (drop these files into `data/reference/`)
 
-- `informed-minds-ai-writing-system-v<N>.md` — voice/tone guide. **Provided (currently v2-3).**
-  Versioned: step 5 always reads the highest-numbered `-v*` file and treats
-  earlier ones as history. To update the voice guide, drop in a new file with
-  the next version number — don't edit an old one in place.
-- `newsletter-structure.md` — sections, what goes in each, length per section. **Not yet provided.**
+- `informed-minds-ai-writing-system-v<N>.md` — the voice, and the writer.
+  **Provided (currently v3).** From v3 on it is deliberately medium-agnostic —
+  it governs how Informed Minds sounds in any format (newsletter, X posts,
+  anything else) and contains nothing specific to the newsletter. It is
+  deliberately lean: a stance and five traits, meant to be internalised rather
+  than consulted as a rulebook.
+- `newsletter-structure-v<N>.md` — a spec: sections, what goes in each slot,
+  length per section, link and sourcing mechanics, and the exact text of every
+  fixed newsletter label. **Provided (currently v3).** It never says how the
+  issue should sound, and its examples are slot skeletons rather than prose —
+  the voice guide leads, this file only tells it which slots to fill.
+
+Both are versioned the same way: step 5 always reads the highest-numbered
+`-v*` file of each and treats earlier ones as history. To update either one,
+drop in a new file with the next version number — don't edit an old one in
+place.
 
 ## Source material
 
@@ -62,11 +72,6 @@ and stops to ask you if the value is still a placeholder.
   real-vs-AI quiz here. Whichever file is newest in this folder is what step 7
   will use, unless you tell it otherwise. Step 7 deletes the file from here once
   you confirm you're happy with its AI-generated version.
-
-## Newsletter appearance / Beehiiv formatting
-
-- Notes on exactly how the newsletter should look once posted (fonts, header images,
-  block styles, etc. that aren't captured by the structure doc): `<NOT SET — describe here>`
 
 ## Defaults
 

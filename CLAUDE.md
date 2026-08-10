@@ -1,6 +1,6 @@
 # Informed Minds AI Newsletter Pipeline
 
-This project runs the weekly newsletter pipeline in 11 manual steps. Nothing runs
+This project runs the weekly newsletter pipeline in 10 manual steps. Nothing runs
 automatically — you trigger each step yourself by typing its slash command in
 Claude Code (or asking Claude in Cowork to run it). Run them in order; each step
 reads the previous step's output from `data/` and writes its own output back to
@@ -32,10 +32,9 @@ reads the previous step's output from `data/` and writes its own output back to
 | `data/08_article_images/` | Step 8's 4 generated images, one per featured story, plus a manifest mapping image to story — not folded into any draft yet |
 | `data/09_image_urls/` | Step 9's docs: quiz images and article images uploaded to Cloudinary (whichever exist for that date), one URL-mapping file per source — not folded into any draft yet |
 | `data/10_draft2/` | `newsletter draft 2` — draft 1 with the trending tools bullets and quiz images folded into their placeholders |
-| `data/11_beehiiv_body/` | Final formatted body ready to post to Beehiiv, plus the scheduling confirmation |
-| `data/reference/` | Standing reference docs: `informed-minds-ai-writing-system-v<N>.md` (versioned — step 5 reads the highest `-v*` file, earlier ones are history) and `newsletter-structure.md` |
+| `data/reference/` | Standing reference docs, both versioned — step 5 reads the highest `-v*` file of each, earlier ones are history: `informed-minds-ai-writing-system-v<N>.md` (the writer: voice, copywriting craft, sentence-level rules and honesty only — medium-agnostic, and silent on sections and lengths) and `newsletter-structure-v<N>.md` (sections, lengths, and every fixed label string). Also holds `newsletter-lines-to-avoid.md`, unversioned — a running log of specific lines the user has flagged as not working in past drafts, which step 5 reads and appends to each run |
 | `data/quiz_source_images/` | Original movie poster images you drop in for the real-vs-AI quiz — newest file is consumed and deleted by step 7 once you confirm its AI version |
-| `scripts/` | Helper scripts (Beehiiv API calls, Cloudinary uploads, "find latest file" helper) |
+| `scripts/` | Helper scripts (Cloudinary uploads, "find latest file" helper) |
 
 ## Pipeline steps (see `.claude/commands/` for full instructions on each)
 
@@ -48,8 +47,7 @@ reads the previous step's output from `data/` and writes its own output back to
 7. **step7_quiz_images** — Generate the AI version of that date's movie-poster source image, save both it and the original to `07_quiz_images/<date>/`; asks you to verify the AI image and only then deletes the source from `data/quiz_source_images/`. Does not touch any draft.
 8. **step8_article_images** — Generate one editorial-illustration image per featured story (top 4 from step 4's doc), save to `08_article_images/<date>/` alongside a manifest. Stands alone — not folded into any draft yet.
 9. **step9_image_hosting** — Upload whichever of step 7's quiz images and step 8's article images exist for that date to Cloudinary via `scripts/cloudinary_upload.py` (asks before continuing if only one source is available), save a URL-mapping doc per source to `09_image_urls/`. Stands alone — not folded into any draft yet.
-10. **step10_newsletter_draft2** — Fold step 6's trending tools bullets and step 7's quiz images into draft 1's placeholders for those two sections, save to `10_draft2/`.
-11. **step11_beehiiv_body_and_schedule** — Format draft 2 for Beehiiv, then schedule the post via the Beehiiv API.
+10. **step10_newsletter_draft2** — Fold step 6's trending tools bullets and step 9's article image URLs into draft 1's placeholders, save to `10_draft2/`.
 
 ## Setup required before this works end to end
 
