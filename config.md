@@ -9,8 +9,12 @@ and stops to ask you if the value is still a placeholder.
   banana") — chosen 2026-07-30 for its per-image cost (~$0.04) and its
   reliability at following "keep this exact text, subtly edit the rest"
   instructions, which matters for movie posters with titles/credits.
-  - **API key**: `***REMOVED-GEMINI-API-KEY***`
-    (Google AI Studio, project 292428565629)
+  - **API key**: Google AI Studio, project 292428565629. Stored as
+    `GEMINI_API_KEY` in `.env` (gitignored) and as a Windows user environment
+    variable of the same name — `.mcp.json` references it via
+    `${GEMINI_API_KEY}` rather than a hardcoded value, the same pattern
+    Cloudinary's credentials use below. If it's ever rotated, update both
+    places.
   - **MCP connection: set up** via the `nano-banana` MCP server, configured
     with the API key above. Used by two steps:
     - **Step 7** (image editing) — edits the movie-poster source image.
