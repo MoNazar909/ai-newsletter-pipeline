@@ -1,9 +1,9 @@
 ---
-description: Generate a dramatic editorial-illustration image for each of the 4 featured stories
+description: Generate a dramatic editorial-illustration image for each of the 3 featured stories
 argument-hint: [date]
 ---
 
-# Step 8 — Article images
+# Step 10 — Article images
 
 ## Date for this run
 
@@ -21,7 +21,7 @@ Argument passed to this command: $ARGUMENTS
 ## Inputs
 
 - **Step 4's Claude research doc**: `data/04_claude_research/<date>/<date>_claude-research.md`.
-  The first 4 stories in this document are the featured stories — this is
+  The first 3 stories in this document are the featured stories — this is
   where each image's subject comes from (title, Summary, Details, Why It
   Matters). Stop and tell the user if it doesn't exist.
 - **Image-generation tool**: whichever MCP is configured for this (see
@@ -31,22 +31,22 @@ Argument passed to this command: $ARGUMENTS
 
 ## What this step does
 
-This step only produces up to 4 image files plus a manifest noting which
+This step only produces up to 3 image files plus a manifest noting which
 story each belongs to. It does not touch any newsletter draft and does not
 insert anything anywhere — it stands alone until a later step is told to
 fold its output in.
 
 ## Check what's already there before generating anything
 
-- If `data/08_article_images/<date>/` doesn't exist, or exists but is empty,
-  every story (1–4) needs an image — generate all 4.
+- If `data/10_article_images/<date>/` doesn't exist, or exists but is empty,
+  every story (1–3) needs an image — generate all 3.
 - If it exists and has files in it, each image is named `<date>_story-N.png`
   (see step 5 below) — the number in the filename tells you which story it's
-  for. Check which of `_story-1.png` through `_story-4.png` are present, and
+  for. Check which of `_story-1.png` through `_story-3.png` are present, and
   only generate images for the story numbers that are missing. Don't
   regenerate a story whose image file already exists, and don't ask about it.
-- If all 4 already exist, tell the user there's nothing to generate, show
-  them the 4 existing images, and stop.
+- If all 3 already exist, tell the user there's nothing to generate, show
+  them the 3 existing images, and stop.
 
 ## House style — set 2026-08-05 from a competitor newsletter's reference images
 
@@ -92,10 +92,10 @@ a conflict/lawsuit story) and use your judgement freely here.
 
 ## What to do
 
-1. Read step 4's Claude research doc. Take the **first 4 stories** — these
+1. Read step 4's Claude research doc. Take the **first 3 stories** — these
    are always the featured ones, in order.
 2. Run "Check what's already there before generating anything" above and
-   work out which story numbers (1–4) actually need an image generated this
+   work out which story numbers (1–3) actually need an image generated this
    run.
 3. For each story number that needs one, read its Title, Summary, Details
    and Why It Matters, and identify: the core action or tension of the
@@ -111,11 +111,11 @@ a conflict/lawsuit story) and use your judgement freely here.
      different prompt.
    - Check the returned image's dimensions and center-crop to 4:3 landscape
      per the house style's aspect-ratio note above before saving.
-5. Create the folder `data/08_article_images/<date>/` if it doesn't already
+5. Create the folder `data/10_article_images/<date>/` if it doesn't already
    exist. Save each newly generated (and, if needed, cropped) image as
-   `<date>_story-N.png` (N = 1–4, matching the story's position in step 4's
+   `<date>_story-N.png` (N = 1–3, matching the story's position in step 4's
    doc).
-6. Save or update the manifest at `<date>_manifest.md` so it lists all 4
+6. Save or update the manifest at `<date>_manifest.md` so it lists all 3
    stories, whether generated this run or already present from before:
 
    ```
@@ -124,7 +124,6 @@ a conflict/lawsuit story) and use your judgement freely here.
    1. {Story 1 title} — <date>_story-1.png
    2. {Story 2 title} — <date>_story-2.png
    3. {Story 3 title} — <date>_story-3.png
-   4. {Story 4 title} — <date>_story-4.png
    ```
 
 7. Show the user the images generated this run, and mention which story
@@ -133,5 +132,5 @@ a conflict/lawsuit story) and use your judgement freely here.
    like to proceed (regenerate one, adjust the scene description) rather
    than assuming a fix.
 
-Stop after this — do not auto-run step 9, and do not attempt to insert these
+Stop after this — do not auto-run step 11, and do not attempt to insert these
 images into any draft yourself.

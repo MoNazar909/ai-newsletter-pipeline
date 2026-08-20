@@ -22,7 +22,7 @@ Argument passed to this command: $ARGUMENTS
 
 - Claude research doc: the file in `data/04_claude_research/` matching `<date>`.
 - X posts doc: the file in `data/03_x_posts/` matching `<date>`. Source of X
-  post URLs (official/CEO/individual) for the top 4 stories' inline links —
+  post URLs (official/CEO/individual) for the top 3 stories' inline links —
   the Claude research doc does not carry these over. Stop and ask the user if
   it doesn't exist.
 - Voice guide: the **highest-versioned** file matching
@@ -213,15 +213,24 @@ moves that information into chat — it does not delete it.
    The structure guide sets length in words only and never in sentences. How
    many sentences it takes to fill a slot is entirely the voice guide's call, so
    fill a word target with as many sentences as that voice needs.
-5. For each of the top 4 stories, match it to its entry in the X posts doc by
+5. For each of the top 3 stories, match it to its entry in the X posts doc by
    title (the same matching the Claude research doc already used against step 2)
    and add the story's inline links per the structure guide's "Inline links
    inside the story body" rule, choosing from that story's official/press
    article links and its X post links. Per the structure guide's "Surfacing
-   X-post content, not just linking to it" rule, each of the 4 must include at
+   X-post content, not just linking to it" rule, each of the 3 must include at
    somewhere in its body content that genuinely comes from an X post (a quote,
    reaction, or stat), not just a link riding on otherwise article-sourced
    text.
+5b. Place the Guide slot after Story 1 and the Watch slot after Story 2, per
+   the structure guide's "Guide slot and Watch slot" rule — each is just its
+   fixed eyebrow (`GUIDE` / `WATCH`) followed by a bare `PLACEHOLDER`. Do not
+   invent a headline, image, or body for either slot; their own pipeline step
+   fills that in later. The "On today's mind" preview follows the same
+   pattern per the structure guide's "In today's briefing" rule: Story 1,
+   `PLACEHOLDER` (for Guide), Story 2, `PLACEHOLDER` (for Watch), then the
+   catch-all line — Story 3 does not get its own preview line, it's counted
+   in the catch-all instead.
 6. Before saving, run the voice guide's revision pass over your own draft, in
    the order it gives. Do not skim it — work one item at a time across the whole
    draft, then the next. This pass is not optional, and it is where most of the

@@ -5,7 +5,7 @@ model: opus
 effort: high
 ---
 
-# Step 6 — Trending AI tools
+# Step 8 — Trending AI tools
 
 ## Model/effort guardrail — check this FIRST, before anything else
 
@@ -20,7 +20,7 @@ This command's frontmatter requests `model: opus` (Opus 5) and
    not write anything. Tell the user plainly, e.g.: "This command requires
    model=opus/effort=high but is currently running as `<actual model>` /
    `<actual effort>` — the frontmatter override didn't apply (possibly blocked
-   by an org model allowlist). Not running the rest of step 6 to avoid burning
+   by an org model allowlist). Not running the rest of step 8 to avoid burning
    tokens on the wrong model." Then wait for the user's instruction instead of
    proceeding.
 4. Only continue past this point if both checks pass.
@@ -43,8 +43,8 @@ Argument passed to this command: $ARGUMENTS
 - **Step 1's article list** — `data/01_screenshots/<date>/<date>_screenshot-articles.md`.
   This is where the tools come from. Stop and tell the user if it doesn't exist.
 - **The previous run's trending-tools doc** — the newest file across the date
-  subfolders in `data/06_trending_tools/` (find it with
-  `python scripts/latest_file.py data/06_trending_tools --ext .md`). Used only
+  subfolders in `data/08_trending_tools/` (find it with
+  `python scripts/latest_file.py data/08_trending_tools --ext .md`). Used only
   to backfill if this date's article list yields fewer than 4 tools. There won't
   be one on the first run — that's fine.
 
@@ -104,7 +104,7 @@ reader could go and use or download.
    helps ("Moonshot's powerful open-source model"). Say what the thing does —
    not why it matters, and not how it was received.
 6. Give each bullet **one leading emoji** that fits the tool.
-7. Create the folder `data/06_trending_tools/<date>/` if it doesn't already
+7. Create the folder `data/08_trending_tools/<date>/` if it doesn't already
    exist, then save the document inside it as `<date>_trending-tools.md`.
 8. Report the run notes in your chat reply — NOT in the file (see Keep the file
    clean).
@@ -148,4 +148,4 @@ Put all of that in your chat reply instead, and do report it there:
 - if you ended up with fewer than 4, say so and why;
 - any judgement call on whether something counted as a tool.
 
-Stop after saving — do not auto-run step 7.
+Stop after saving — do not auto-run step 9.

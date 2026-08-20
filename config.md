@@ -17,7 +17,7 @@ and stops to ask you if the value is still a placeholder.
     places.
   - **MCP connection: set up** via the `nano-banana` MCP server, configured
     with the API key above. Used by two steps:
-    - **Step 7** (image editing) — edits the movie-poster source image.
+    - **Step 9** (image editing) — edits the movie-poster source image.
       Requirement to remember: edit the image only, must leave any text on
       the poster untouched. Alteration level is moderate-to-significant
       (level 3–4 of 5, chosen 2026-07-30 after comparing test levels) —
@@ -25,16 +25,16 @@ and stops to ask you if the value is still a placeholder.
       added cape/armor/costume detail — but the main figure's pose, body
       orientation, and gaze must stay identical to the source; changing
       those reads as obviously AI-generated. See
-      `.claude/commands/step7_quiz_images.md` for the exact locked prompt.
-    - **Step 8** (image generation) — generates a new editorial-illustration
+      `.claude/commands/step9_quiz_images.md` for the exact locked prompt.
+    - **Step 10** (image generation) — generates a new editorial-illustration
       image per featured story, no source image. See
-      `.claude/commands/step8_article_images.md` for the locked house style.
+      `.claude/commands/step10_article_images.md` for the locked house style.
       Also skips regenerating any story that already has an image file for
       that date.
 - **Cloudinary account** (image hosting): **configured** (cloud name
   `mt2t9ke2`, free plan). Credentials verified 2026-08-05 against the
   `/usage` endpoint.
-  - Chosen 2026-08-05 for step 9's image hosting after checking Beehiiv's own
+  - Chosen 2026-08-05 for step 11's image hosting after checking Beehiiv's own
     API (no image-upload endpoint exists — confirmed against
     developers.beehiiv.com, post content only accepts an already-hosted
     `imageUrl`) and comparing Imgur/ImgBB (both consumer-grade, ToS
@@ -46,10 +46,31 @@ and stops to ask you if the value is still a placeholder.
     than pasted here in plaintext. If they're ever rotated, update `.env`
     directly. Get new values from the Cloudinary dashboard (Settings → API
     Keys) if needed.
-  - Used by `scripts/cloudinary_upload.py` in step 9. Auth is plain HTTP
+  - Used by `scripts/cloudinary_upload.py` in step 11. Auth is plain HTTP
     Basic (`api_key:api_secret`) directly on the upload endpoint — no
     signature needed. Docs:
     https://cloudinary.com/documentation/image_upload_api_reference
+- **Cloudflare R2** (guide PDF hosting): **configured** (bucket
+  `guides-pdfs`, S3-compatible API). Not yet wired into any pipeline step —
+  currently only used by the standalone `/upload_guide_pdf` command.
+  - **Env vars**: `R2_ENDPOINT_URL`, `R2_ACCESS_KEY_ID`,
+    `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` — stored in `.env` at the repo root
+    (gitignored, not committed). If rotated, update `.env` directly.
+  - Used by `scripts/cloudflare_r2_upload.py`. Uploads go to key
+    `guides/<filename>.pdf` and become public at
+    `https://files.informedmindsai.com/guides/<filename>.pdf`.
+- **YouTube transcript MCP**: `youtube-transcript` server, running the
+  `@kimtaeyoon83/mcp-server-youtube-transcript` package locally via `npx`
+  (see `.mcp.json`) — chosen 2026-08-10 over the hosted
+  `youtube-transcript.ai/mcp` alternative so video URLs go straight to
+  YouTube rather than through an unvetted third-party service. No API key;
+  `npx -y` fetches the package on first use.
+  - **MCP connection: set up** via `.mcp.json`.
+  - Used by **step 7** (Watch slot) to fetch a video's transcript from its
+    URL, which the step then writes the Watch slot's body paragraph from.
+    Requires a Claude Code restart after being added to `.mcp.json` before
+    its tools are available in a session — if step 7 can't find a
+    `mcp__youtube-transcript__*` tool, that's most likely why.
 
 ## Reference documents (drop these files into `data/reference/`)
 
@@ -73,14 +94,14 @@ place.
 ## Source material
 
 - `data/quiz_source_images/` — drop the original movie poster(s) to use for the
-  real-vs-AI quiz here. Whichever file is newest in this folder is what step 7
-  will use, unless you tell it otherwise. Step 7 deletes the file from here once
+  real-vs-AI quiz here. Whichever file is newest in this folder is what step 9
+  will use, unless you tell it otherwise. Step 9 deletes the file from here once
   you confirm you're happy with its AI-generated version.
 
 ## Defaults
 
 - Screenshot source: `ainewstrend.com`
-- Number of top stories that get Details + Why It Matters: 4
+- Number of top stories that get Details + Why It Matters: 3
 - MCQ quiz: 3 options, business/practical-use framing (not technical), only after
   stories about a new tool or new feature
 - Trigger: manual only, no schedule. You run each step command when you're ready.

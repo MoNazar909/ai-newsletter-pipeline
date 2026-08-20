@@ -1,5 +1,5 @@
 ---
-description: Expand the top 4 ranked stories with Details + Why It Matters from their sources
+description: Expand the top 3 ranked stories with Details + Why It Matters from their sources
 argument-hint: [date]
 model: opus
 effort: high
@@ -51,8 +51,8 @@ Argument passed to this command: $ARGUMENTS
 One document containing EVERY story from step 2's research doc, where:
 
 - **the whole document follows step 3's story order**, top to bottom — not just
-  the first four;
-- the **top 4 stories** each get **Summary + Details + Why It Matters**, plus
+  the first three;
+- the **top 3 stories** each get **Summary + Details + Why It Matters**, plus
   their sources;
 - **every other story** gets **Summary only**, plus its sources;
 - **all stories keep the exact source links from step 2**, copied across
@@ -66,13 +66,13 @@ One document containing EVERY story from step 2's research doc, where:
    entire document — both which stories get expanded and the sequence every
    story appears in, all the way to the bottom. Step 2's order is not used for
    ordering anything.
-   The **first 4 in that order** get the full treatment. Take them as they
+   The **first 3 in that order** get the full treatment. Take them as they
    appear; do not re-rank on your own judgement of newsworthiness, and do not
    skip a story because it looks thin.
-2. Read step 2's research doc and match each of those 4 back to its entry there
+2. Read step 2's research doc and match each of those 3 back to its entry there
    by title. The titles are the same in both files. If a title cannot be matched
    confidently, STOP and ask the user rather than guessing which story is meant.
-3. For each of the 4, open and READ every source link listed under that story's
+3. For each of the 3, open and READ every source link listed under that story's
    **Read (official)** and **Read (press)** lines in step 2's doc. Reading them
    is the point — the Details section is built only from what these pages
    actually say (see the grounding rules below).
@@ -82,7 +82,7 @@ One document containing EVERY story from step 2's research doc, where:
    - If a source cannot be read by either method, do not guess at its contents.
      Write the story from the sources you could read, and report the unreadable
      one in your chat reply.
-4. Write the **Details** and **Why It Matters** sections for each of the 4, per
+4. Write the **Details** and **Why It Matters** sections for each of the 3, per
    the rules below.
 5. Assemble the full document (see Output format), keeping step 3's order
    throughout and numbering stories 1..N down that order.
@@ -141,8 +141,8 @@ is your read, so they can choose.
 
 ## Output format
 
-Keep step 2's document title. Then, for each of the **top 4** — which are simply
-the first four stories in step 3's order:
+Keep step 2's document title. Then, for each of the **top 3** — which are simply
+the first three stories in step 3's order:
 
 ```
 ## N. {Title — exactly as in step 2}
@@ -164,7 +164,7 @@ the first four stories in step 3's order:
 - {copied verbatim from step 2}
 ```
 
-Then every remaining story, continuing down step 3's order — 5th, 6th, 7th and
+Then every remaining story, continuing down step 3's order — 4th, 5th, 6th and
 so on, exactly as step 3 sequences them, including the stories step 3 placed
 last for having no qualifying posts:
 
@@ -194,7 +194,7 @@ coverage sections.
 Put all of that in your chat reply instead, and do report it there rather than
 dropping it:
 
-- which 4 stories you expanded and the step 3 view counts that put them there;
+- which 3 stories you expanded and the step 3 view counts that put them there;
 - any source you could not read, and which story it belonged to;
 - any story where the sources were too thin to support a full Details section,
   and what's missing;

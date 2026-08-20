@@ -46,7 +46,7 @@ Inputs:
 - Prompt template: `X_Prompt/V1 — Top X Posts Per Story Prompt.md`.
 
 What to do:
-1. Read step 2's research doc and take EVERY story in it — not a top-4 subset
+1. Read step 2's research doc and take EVERY story in it — not a top-3 subset
    and not any other sub-selection. For each, pull its title, date + source
    line, and summary text as written in the doc.
 2. Read the prompt template at `X_Prompt/V1 — Top X Posts Per Story

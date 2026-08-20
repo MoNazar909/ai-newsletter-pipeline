@@ -3,7 +3,7 @@ description: Generate the AI version of that date's movie-poster quiz image, alo
 argument-hint: [date]
 ---
 
-# Step 7 — Quiz images
+# Step 9 — Quiz images
 
 ## Date for this run
 
@@ -65,7 +65,7 @@ anywhere — a later step owns folding the quiz into the newsletter.
      never generate — then try the next-newest file in the folder if one
      exists, or stop and ask the user for a new source image if the folder is
      now empty.
-2. Create the folder `data/07_quiz_images/<date>/` if it doesn't already exist.
+2. Create the folder `data/09_quiz_images/<date>/` if it doesn't already exist.
    Save the AI-generated image first, then the original — in that order — so
    that if image generation fails partway, the date folder never ends up
    holding only the original with no AI version:
@@ -77,10 +77,10 @@ anywhere — a later step owns folding the quiz into the newsletter.
    plainly whether they're happy with it.
    - **If yes:** delete the source file from `data/quiz_source_images/` so a
      future run doesn't pick up the same poster again. Leave the two saved
-     copies in `data/07_quiz_images/<date>/` untouched.
+     copies in `data/09_quiz_images/<date>/` untouched.
    - **If no:** do not delete anything from `data/quiz_source_images/`. Ask
      the user how they'd like to proceed (regenerate, try a different source
      image, adjust the instruction) rather than assuming a fix.
 
-Stop after this — do not auto-run step 8, and do not attempt to build or insert
+Stop after this — do not auto-run step 10, and do not attempt to build or insert
 a quiz section yourself.
