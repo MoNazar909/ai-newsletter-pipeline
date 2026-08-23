@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Informed Minds AI — Deck Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Ebrima'; src: url('../../../../design/assets/fonts/ebrimabd.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+  /* ============================================================
+     INFORMED MINDS AI — SLIDE DECK TEMPLATE
+     1920x1080 slides. Only two shapes are fixed: TITLE and CLOSING.
+     Everything between them has no fixed layout: design each middle
+     slide from scratch, and never repeat a layout twice in a row.
+     ============================================================ */
+
+  :root {
+    --navy:        #16273B;  /* primary background, every slide including closing */
+    --white:       #FFFFFF;
+    --red:         #DC2626;  /* accent — ~1 red element per slide */
+    --white-70:    rgba(255,255,255,0.7);   /* body text on navy */
+    --white-45:    rgba(255,255,255,0.45);  /* meta / footer */
+    --hairline:    rgba(255,255,255,0.2);   /* 1px borders */
+
+    --font-display:  Inter, sans-serif;          /* headlines: 800/900 */
+    --font-body:     Inter, sans-serif;          /* body: 400, bold 700 */
+    --font-label:    'Cascadia Code', monospace; /* eyebrows / labels */
+    --font-wordmark: 'Ebrima', sans-serif;       /* logo lockup text ONLY */
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0A121D; }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { color: #B91C1C; }
+
+  /* --- slide shell ------------------------------------------- */
+  .slide {
+    width: 1920px; height: 1080px; flex: none;
+    position: relative; overflow: hidden;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    margin: 0 auto 40px;           /* screen-only stacking gutter */
+  }
+
+  /* --- type recipes ------------------------------------------ */
+  .display {                        /* title-slide headline */
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 148px; line-height: 1.0; letter-spacing: -0.02em;
+    text-transform: uppercase; color: var(--white); margin: 0;
+    text-wrap: pretty;
+  }
+  .body { font-family: var(--font-body); font-size: 26px; line-height: 1.5; color: var(--white-70); margin: 0; text-wrap: pretty; }
+  .body strong { color: var(--white); }
+  .meta {                           /* quiet Cascadia meta text — NOT a label */
+    font-family: var(--font-label); font-weight: 200;
+    font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--white-45);
+  }
+
+  /* --- LABEL PILL --------------------------------------------
+     Every eyebrow / label / section marker uses this. White text
+     on solid red. NEVER red Cascadia text on a transparent bg.  */
+  .label {
+    align-self: flex-start;
+    background: var(--red); color: var(--white);
+    font-family: var(--font-label); font-weight: 300;
+    font-size: 24px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 18px; line-height: 1;
+  }
+
+  /* --- logo lockup (mark + wordmark, always one link) -------- */
+  .lockup { display: flex; align-items: center; gap: 32px; align-self: flex-start; text-decoration: none; }
+  .lockup img { display: block; border: 2px solid var(--white); }
+  .lockup span {
+    font-family: var(--font-wordmark); font-weight: bold;
+    font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--white-70);
+  }
+
+  /* --- footer url (every slide) ------------------------------ */
+  .footer-url {
+    position: absolute; right: 64px; bottom: 36px;
+    font-family: var(--font-label); font-weight: 200;
+    font-size: 20px; letter-spacing: 0.08em;
+    color: var(--white-45); text-decoration: none;
+  }
+
+  /* --- cards ------------------------------------------------- */
+  .card { border: 1px solid var(--hairline); padding: 48px; }
+
+  /* --- print: one slide per page ----------------------------- */
+  @page { size: 1920px 1080px; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .slide { margin: 0; break-after: page; }
+    .slide:last-child { break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. TITLE SLIDE (fixed shape) ============ -->
+<section class="slide" style="padding: 120px 140px;">
+  <a class="lockup" href="https://informedmindsai.com" target="_blank" rel="noopener">
+    <img src="../../../../design/assets/logo-mark.jpg" alt="Informed Minds AI" width="80" height="80">
+    <span>Informed Minds AI</span>
+  </a>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+    <div class="label" style="font-size: 32px; margin-bottom: 40px;">EYEBROW GOES HERE &middot; 2026</div>
+    <h1 class="display" style="max-width: 1700px;">Deck Title Goes Here, Direct And Plain</h1>
+    <p class="body" style="font-size: 36px; margin-top: 44px;">Subtitle: what it is, what the reader gets &middot; from <strong>Informed Minds AI</strong> &middot; <a href="https://informedmindsai.com" target="_blank" rel="noopener" style="color: var(--white-70); text-decoration: underline;">informedmindsai.com</a></p>
+    <div class="meta" style="margin-top: 56px;">Written by Mo, Lauren, Sarah, and Andrew [Informed Minds&rsquo; Editorial Team]</div>
+  </div>
+  <a class="footer-url" href="https://informedmindsai.com" target="_blank" rel="noopener">www.informedmindsai.com</a>
+</section>
+
+<!-- ============ 2+. MIDDLE SLIDES — NO FIXED LAYOUT ============
+     Design each one from scratch for what it needs to say: no
+     archetype, no default, never repeat the same layout twice in
+     a row. This template intentionally ships none as examples. -->
+
+<!-- ============ LAST. CLOSING SLIDE (fixed shape + fixed copy) ============ -->
+<section class="slide" style="background: var(--navy); padding: 120px 140px;">
+  <a class="lockup" href="https://informedmindsai.com" target="_blank" rel="noopener">
+    <img src="../../../../design/assets/logo-mark.jpg" alt="Informed Minds AI" width="72" height="72">
+    <span style="font-size: 28px;">Informed Minds AI</span>
+  </a>
+  <div style="display: grid; grid-template-columns: 1fr 620px; gap: 120px; flex: 1; align-items: center; margin-top: 40px;">
+    <div style="display: flex; flex-direction: column;">
+      <div class="label" style="font-size: 30px; margin-bottom: 36px;">One more thing.</div>
+      <p class="body" style="font-size: 32px;">Subscribe to the Informed Minds <strong>daily digest</strong> and every morning you&rsquo;ll get news, tools, guides, and investor insights &mdash; explained clearly, in about five minutes. This guide is just the warm-up.</p>
+      <p class="body" style="font-size: 32px; margin-top: 28px;">If this was useful, <strong>forward it to one person</strong> who&rsquo;d get value from it &mdash; and follow <a href="https://informedmindsai.com" target="_blank" rel="noopener" style="color: var(--white); font-weight: bold; text-decoration: underline;">informedmindsai.com</a> for more of the same, straight to your inbox every morning.</p>
+      <div style="margin-top: 64px;">
+        <a href="https://informedmindsai.com" target="_blank" rel="noopener" style="display: inline-block; background: var(--red); color: var(--white); font-family: var(--font-display); font-weight: 800; font-size: 30px; letter-spacing: 0.05em; text-transform: uppercase; padding: 28px 56px; line-height: 1;">Subscribe at informedmindsai.com</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 48px;">
+        <div class="meta">Stay sharp, minds.</div>
+        <div class="meta">Mo, Lauren, Sarah, and Andrew</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 40px;">
+      <div class="card" style="padding: 56px;">
+        <div style="color: var(--red); font-size: 34px; letter-spacing: 8px;">★★★★★</div>
+        <p style="font-family: var(--font-body); font-style: italic; font-size: 28px; line-height: 1.5; color: var(--white); margin: 28px 0 0;">"As a founder, I recommend this to every client who asks me how to keep up with AI without losing a day a week to it all — blunt, funny, and always right, unlike the analyst reports I pay for."</p>
+        <div class="meta" style="font-size: 22px; margin-top: 28px;">— Informed Minds reader</div>
+      </div>
+      <a href="https://informedmindsai.com" target="_blank" rel="noopener" style="display: block; align-self: flex-end; margin-top: 40px;">
+        <img src="../../../../design/assets/mascot.png" alt="Informed Minds AI" width="200" height="200" style="display: block;">
+      </a>
+    </div>
+  </div>
+  <a class="footer-url" href="https://informedmindsai.com" target="_blank" rel="noopener">www.informedmindsai.com</a>
+</section>
+
+</body>
+</html>

@@ -37,14 +37,13 @@ Argument passed to this command: $ARGUMENTS
   three is missing, or there's more than one candidate for a given type,
   stop and tell the user exactly what's wrong rather than guessing which
   file is meant.
-- **Voice guide**: the **highest-versioned** file matching
-  `data/reference/informed-minds-ai-writing-system-v*.md` — same file, same
-  resolution rule step 5 uses. Compare version numbers numerically; earlier
-  versions are history, never read one.
+- **Voice guide**: `NEWSLETTER-VOICE.md` in the pipeline root — the same
+  single unversioned file step 5 uses.
 - **Structure guide**: the **highest-versioned** file matching
   `data/reference/newsletter-structure-v*.md` — read the "Guide slot"
-  section for the exact shape this step produces. Stop and ask if no
-  versioned file of either kind exists.
+  section for the exact shape this step produces. Compare version numbers
+  numerically; earlier versions are history, never read one. Stop and ask if
+  either file is missing.
 
 ## What this step does
 

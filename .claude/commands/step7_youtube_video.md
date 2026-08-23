@@ -32,13 +32,13 @@ Argument passed to this command: $ARGUMENTS
   server (see `config.md`) — not a file the user provides. Stop and ask the
   user if that MCP isn't configured yet, rather than falling back to
   reading the video's description or guessing at its content.
-- **Voice guide**: the **highest-versioned** file matching
-  `data/reference/informed-minds-ai-writing-system-v*.md` — same file, same
-  resolution rule step 5 uses.
+- **Voice guide**: `NEWSLETTER-VOICE.md` in the pipeline root — the same
+  single unversioned file step 5 uses.
 - **Structure guide**: the **highest-versioned** file matching
   `data/reference/newsletter-structure-v*.md` — read the "Watch slot"
-  section for the exact shape this step produces. Stop and ask if no
-  versioned file of either kind exists.
+  section for the exact shape this step produces. Compare version numbers
+  numerically; earlier versions are history, never read one. Stop and ask if
+  either file is missing.
 
 ## What this step does
 

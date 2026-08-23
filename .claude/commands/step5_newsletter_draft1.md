@@ -25,15 +25,15 @@ Argument passed to this command: $ARGUMENTS
   post URLs (official/CEO/individual) for the top 3 stories' inline links —
   the Claude research doc does not carry these over. Stop and ask the user if
   it doesn't exist.
-- Voice guide: the **highest-versioned** file matching
-  `data/reference/informed-minds-ai-writing-system-v*.md`. Compare version
-  numbers numerically, not alphabetically — `v2-10` is newer than `v2-9`, and
-  `v3` is newer than any `v2-*`. Earlier version files are kept as history;
-  never read one of those, and never merge two versions. Stop and ask the user
-  if no versioned file exists.
+- Voice guide: `NEWSLETTER-VOICE.md` in the pipeline root. A single
+  unversioned file — read it as is, and never substitute anything else for it.
+  Stop and ask the user if it doesn't exist.
 - Structure guide: the **highest-versioned** file matching
-  `data/reference/newsletter-structure-v*.md`, resolved the same way. Stop and
-  ask if none exists; don't invent section lengths or ordering.
+  `data/reference/newsletter-structure-v*.md`. Compare version numbers
+  numerically, not alphabetically — `v2-10` is newer than `v2-9`, and `v3` is
+  newer than any `v2-*`. Earlier version files are kept as history; never read
+  one of those, and never merge two versions. Stop and ask if none exists;
+  don't invent section lengths or ordering.
 - Lines-to-avoid log: `data/reference/newsletter-lines-to-avoid.md`, if it
   exists. Unversioned, and not resolved by version number like the two guides
   above — read it as is. See "Lines to avoid repeating" below for how to use

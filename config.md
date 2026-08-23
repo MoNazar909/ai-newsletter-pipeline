@@ -59,6 +59,16 @@ and stops to ask you if the value is still a placeholder.
   - Used by `scripts/cloudflare_r2_upload.py`. Uploads go to key
     `guides/<filename>.pdf` and become public at
     `https://files.informedmindsai.com/guides/<filename>.pdf`.
+- **Kie.ai** (image generation for guides): **configured** — chosen 2026-08-22,
+  using the `gpt-image-2-text-to-image` model. Guides default to no images at
+  all (see `guides/CLAUDE.md`) — this is a last-resort fallback, not the norm.
+  - **Env var**: `KIE_API_KEY` — stored in `.env` at the repo root (gitignored,
+    not committed). If rotated, update `.env` directly. Get a new value from
+    https://kie.ai/api-key if needed.
+  - Used by `scripts/kie_image_generate.py` via the `/generate_image` command.
+    Submits a generation task, polls until it completes, downloads the result
+    to a local path. Supports `aspect_ratio` and `resolution` (1K/2K/4K)
+    parameters — see the command file for how those get chosen per slide.
 - **YouTube transcript MCP**: `youtube-transcript` server, running the
   `@kimtaeyoon83/mcp-server-youtube-transcript` package locally via `npx`
   (see `.mcp.json`) — chosen 2026-08-10 over the hosted
